@@ -1,5 +1,18 @@
 # Changelog
 
+## v0.1.2
+
+[compare changes](https://github.com/shba007/nitrotemplate/compare/v0.1.1...v0.1.2)
+
+### 🏡 Chore
+
+- Update docker-compose port mapping and package dependencies ([a90b46d](https://github.com/shba007/nitrotemplate/commit/a90b46d))
+- Update dependencies and fix audit issues ([c95a19f](https://github.com/shba007/nitrotemplate/commit/c95a19f))
+
+### ❤️ Contributors
+
+- Shirsendu Bairagi ([@shba007](https://github.com/shba007))
+
 ## v0.1.1
 
 ### 🩹 Fixes
