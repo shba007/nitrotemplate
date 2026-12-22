@@ -2,7 +2,7 @@ services:
   app:
     image: ghcr.io/shba007/nitrotemplate:latest
     env_file:
-      - .env
+      - .env.prod
     volumes:
       - nitrotemplate_data:/app/data
     expose:

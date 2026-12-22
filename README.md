@@ -60,7 +60,7 @@ bun install --frozen-lockfile
 
 > **Runtime Requirements:**
 >
-> - **Bun**: `^1.2.9` (default package manager: `bun@1.4.2`)
+> - **Bun**: `^1.2.9` (default package manager: `bun@1.4.5`)
 > - **Node.js**: `^22.11.0 || ^24.14.0` (supported when running with Node)
 > - **pnpm**: `^9.15.0 || ^10.2.0 || ^11.0.0` (optional)
 > - **External CLI**: [gitleaks](https://github.com/gitleaks/gitleaks) (for pre-commit secret scanning)
@@ -214,16 +214,16 @@ curl -s -X POST http://localhost:3000/mcp \
 
 - **Add an HTTP Endpoint:** Drop any file in `server/api/` (e.g., `server/api/hello.ts`). Nitro automatically exposes `GET /api/hello`:
   ```ts
-  import { defineEventHandler } from 'nitro/h3';
+  import { defineEventHandler } from 'nitro/h3'
 
   export default defineEventHandler(() => {
-    return { message: 'Hello from Nitro!' };
-  });
+    return { message: 'Hello from Nitro!' }
+  })
   ```
 - **Add an MCP Tool:** Drop a definition file in `server/mcp/tools/` (e.g., `server/mcp/tools/calculator.ts`). Zod and Standard Schema schemas are fully supported:
   ```ts
-  import { defineMcpTool } from 'nitro-mcp-toolkit';
-  import { z } from 'zod';
+  import { defineMcpTool } from 'nitro-mcp-toolkit'
+  import { z } from 'zod'
 
   export default defineMcpTool({
     description: 'Add two numbers',
@@ -232,9 +232,9 @@ curl -s -X POST http://localhost:3000/mcp \
       b: z.number().describe('Second number'),
     }),
     handler: ({ a, b }) => {
-      return { sum: a + b };
+      return { sum: a + b }
     },
-  });
+  })
   ```
 - **Add MCP Resources / Prompts:** Place files in `server/mcp/resources/` (`defineMcpResource`) or `server/mcp/prompts/` (`defineMcpPrompt`).
 
@@ -359,9 +359,8 @@ All commands are defined in [`package.json`](file:///package.json) and executed 
 | `bun run generate`     | `nitro generate`                                     | Pre-renders static routes into `.output/public`.                          |
 | `bun run clean`        | `nitro cleanup`                                      | Cleans `.nitro` cache and generated type output.                          |
 | `bun run lint`         | `oxlint . --fix`                                     | Runs Rust-based Oxlint to detect and auto-fix code issues.                |
-| `bun run format`       | `oxfmt . --write`                                    | Formats all source files with Oxfmt based on `oxfmtrc.json`.              |
+| `bun run format`       | `oxfmt . --write`                                    | Formats all source files with Oxfmt based on `.oxfmtrc.json`.             |
 | `bun run detect`       | `gitleaks git --verbose`                             | Scans git repository history for leaked secrets or credentials.           |
-| `bun run test:load`    | `k6 run tests/load.test.ts`                          | Executes k6 load testing script (_requires user to supply test script_).  |
 | `bun run docker:build` | `docker build ... -t nitrotemplate:dev .`            | Builds the local development Docker image.                                |
 | `bun run docker:start` | `docker run --detach ... nitrotemplate:dev`          | Runs the containerized development image in background.                   |
 | `bun run prepare`      | `husky \|\| true`                                    | Configures Husky git hooks for pre-commit and commit-msg checks.          |

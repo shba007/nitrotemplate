@@ -1,13 +1,6 @@
-import { defineEventHandler } from 'nitro/h3';
+import { defineEventHandler } from 'nitro/h3'
+import { getHealthStatus } from '~/server/utils/health'
 
 export default defineEventHandler(() => {
-  // com.docker.compose.service || com.docker.swarm.task.name
-  const node = process.env.HOSTNAME || 'unknown-node';
-
-  return {
-    status: 'OK',
-    version: process.env.NITRO_APP_VERSION,
-    buildTime: process.env.NITRO_APP_BUILD_TIME,
-    node,
-  };
-});
+  return getHealthStatus()
+})

@@ -19,7 +19,6 @@
     "detect": "gitleaks git --verbose",
     "lint": "oxlint . --fix",
     "format": "oxfmt . --write",
-    "test:load": "k6 run tests/load.test.ts",
     "build": "nitro build",
     "generate": "nitro generate",
     "preview": "nitro preview",
@@ -29,24 +28,24 @@
     "docker:start": "docker run --detach --name nitrotemplate-dev --env-file .env.prod -p 3500:3000 nitrotemplate:dev"
   },
   "dependencies": {
-    "nitro": "^3.0.260903-beta",
-    "nitro-mcp-toolkit": "^0.4.0",
+    "nitro": "^3.0.261221-rc",
+    "nitro-mcp-toolkit": "^0.5.0",
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@commitlint/cli": "^21.2.3",
-    "@commitlint/config-conventional": "^21.2.3",
-    "@dotenvx/dotenvx": "^2.36.0",
-    "@types/bun": "^1.4.3",
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
+    "@types/bun": "^1.5.0",
     "husky": "^9.1.7",
-    "oxfmt": "^0.73.0",
-    "oxlint": "^1.88.0",
-    "typescript": "^7.0.2"
+    "oxfmt": "^0.84.0",
+    "oxlint": "^1.99.0",
+    "rolldown": "^1.5.1",
+    "typescript": "^7.1.2"
   },
   "engines": {
     "bun": "^1.2.9",
     "node": "^22.11.0 || ^24.14.0",
     "pnpm": "^9.15.0 || ^10.2.0 || ^11.0.0"
   },
-  "packageManager": "bun@1.4.3"
+  "packageManager": "bun@1.4.5"
 }
