@@ -1,6 +1,6 @@
 services:
   app:
-    image: ghcr.io/shba007/nitrotemplate:latest
+    image: ghcr.io/shba007/nitrotemplate:latest@sha256:50f70d14f268b847fa98e785193374b89026864d00d300eedb749ca04924adc7
     env_file:
       - .env.prod
     volumes:
