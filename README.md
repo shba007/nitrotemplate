@@ -257,7 +257,9 @@ curl -s -X POST http://localhost:3000/mcp \
 
 ## Docker & Deployment
 
-### Local Docker Workflow
+### Local Build & Test (`docker-compose.yml`)
+
+Use `docker-compose.yml` for **local builds and testing** (builds the image from source with `build: .` and exposes host port `3500`):
 
 1. **Build Container Image:**
 
@@ -275,15 +277,15 @@ curl -s -X POST http://localhost:3000/mcp \
 
    _Runs the container in the background, maps host port `3500` to container port `3000`, and passes `.env.prod`._
 
-3. **Or Run via Docker Compose:**
+3. **Or Build & Test via Docker Compose:**
    ```bash
    docker compose up --build
    ```
-   _Configured in `docker-compose.yml` (mounts `.env.prod`, maps host port `3500` to container port `3000`)._
+   _Configured in `docker-compose.yml` for local build & test (reads explicit `environment:` vars from `.env`, maps host port `3500` to container port `3000`, and includes an `/api/health` healthcheck)._
 
-### Production Deployment (Docker Swarm)
+### Cloud / Production Deployment (`docker-compose.prod.yml`)
 
-Production deployments use `docker-compose.prod.yml` designed for high-availability Docker Swarm stacks:
+Use `docker-compose.prod.yml` for **cloud / production deployments** on Docker Swarm (pulls the prebuilt image from `ghcr.io`, uses `expose: 3000` on the `front-tier` overlay network, and includes an `/api/health` healthcheck):
 
 1. **Initialize Swarm on Manager Node:**
 
@@ -313,7 +315,10 @@ Production deployments use `docker-compose.prod.yml` designed for high-availabil
 
 4. **Deploy the Stack:**
 
+   Export `.env` into your shell first (Docker Swarm ignores `.env` files during `stack deploy`):
+
    ```bash
+   set -a; source .env; set +a
    docker stack deploy -c docker-compose.prod.yml nitrotemplate
    ```
 

@@ -1,14 +1,24 @@
+# Cloud / production deployment (Docker Swarm)
 services:
   app:
     image: ghcr.io/shba007/nitrotemplate:latest
-    env_file:
-      - .env.prod
+    environment:
+      NODE_ENV: ${NODE_ENV}
+      NITRO_PUBLIC_SITE_URL: ${NITRO_PUBLIC_SITE_URL}
+      NITRO_APP_VERSION: ${NITRO_APP_VERSION}
+      NITRO_APP_BUILD_TIME: ${NITRO_APP_BUILD_TIME}
     volumes:
       - nitrotemplate_data:/app/data
     expose:
       - 3000
+    healthcheck:
+      test: ['CMD', 'bun', '-e', "fetch('http://127.0.0.1:3000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
     networks:
-      - internal
+      - front-tier
     deploy:
       replicas: 1
       restart_policy:
@@ -24,5 +34,5 @@ volumes:
       device: /root/nitrotemplate/data
 
 networks:
-  internal:
+  front-tier:
     driver: overlay
