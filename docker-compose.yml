@@ -1,4 +1,3 @@
-# Local build & test
 name: 'nitrotemplate-dev'
 services:
   app:
