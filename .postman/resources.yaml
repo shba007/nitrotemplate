@@ -1,0 +1,10 @@
+# Use this workspace to collaborate
+workspace:
+  id: bc4b8116-e5e4-4b01-b05e-88ca53fdc9f8
+
+localResources:
+  specs:
+    - ../postman/specs/RESTful API/index.yaml
+resourceNameMappings:
+  specs:
+    - ../postman/specs/RESTful API/index.yaml: index.yaml

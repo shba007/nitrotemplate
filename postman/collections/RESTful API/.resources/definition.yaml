@@ -1,0 +1,6 @@
+$kind: collection
+name: RESTful API
+description: HTTP API endpoints for nitrotemplate.
+variables:
+  - key: base_url
+    value: http://localhost:3000

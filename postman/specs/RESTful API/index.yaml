@@ -1,0 +1,83 @@
+openapi: 3.1.0
+info:
+  title: RESTful API
+  version: 0.1.2
+  description: HTTP API endpoints for nitrotemplate.
+  license:
+    name: MIT
+    identifier: MIT
+servers:
+  - url: http://localhost:3000
+    description: Development (bun run dev)
+  - url: http://localhost:3500
+    description: Stage (local Docker)
+tags:
+  - name: Health
+    description: Service status and build information.
+paths:
+  /api/health:
+    get:
+      operationId: getHealth
+      summary: Get Health
+      description: Returns the service status, version, build time, and serving node.
+      tags:
+        - Health
+      security: []
+      responses:
+        '200':
+          description: The service is running.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Health'
+              example:
+                status: OK
+                version: 0.1.1
+                buildTime: '2026-12-22T09:30:00Z'
+                node: unknown-node
+        '500':
+          description: The service failed to handle the request.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error: true
+                status: 500
+                unhandled: true
+components:
+  schemas:
+    Health:
+      type: object
+      required:
+        - status
+        - version
+        - buildTime
+        - node
+      properties:
+        status:
+          type: string
+          const: OK
+        version:
+          type: string
+          description: Deployed version, or "unknown" when it is not set.
+        buildTime:
+          type: string
+          description: Build timestamp, or "unknown" when it is not set.
+        node:
+          type: string
+          description: Host name of the serving node, or "unknown-node".
+    Error:
+      type: object
+      required:
+        - error
+        - status
+      properties:
+        error:
+          type: boolean
+        status:
+          type: integer
+        message:
+          type: string
+        unhandled:
+          type: boolean
