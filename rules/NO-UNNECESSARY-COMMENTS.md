@@ -22,6 +22,7 @@ A strict guideline to keep code, config, and workflow files clean and self-docum
 
 - **Why**, not _what_ — non-obvious invariants, workarounds for upstream bugs, or subtle race/ordering constraints.
 - Required tool/runtime directives (e.g., `// @ts-expect-error`, `# eslint-disable-next-line`, shebangs `#!/usr/bin/env sh`, license headers).
+- Type or lint errors that cannot be fixed properly — try a real fix first, then suppress only the affected line and state the cause (e.g., `// @ts-expect-error <package> types omit <option>`). Use `@ts-expect-error`, not `@ts-ignore`, so the comment is flagged once the error is gone.
 - Security, performance, or deployment gotchas that cannot be expressed in code alone.
 
 ## Checklist
@@ -29,3 +30,4 @@ A strict guideline to keep code, config, and workflow files clean and self-docum
 1. Scan modified files (and the target repo when auditing) for redundant, divider, or commented-out code comments.
 2. Delete every unnecessary comment without changing behavior.
 3. Verify the change doesn't break directives, shebangs, or builds/lint/tests.
+4. Confirm every suppressed error states its cause and is still needed.
