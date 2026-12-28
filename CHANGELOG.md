@@ -1,5 +1,23 @@
 # Changelog
 
+## v0.1.3
+
+[compare changes](https://github.com/shba007/nitrotemplate/compare/v0.1.2...v0.1.3)
+
+### 📖 Documentation
+
+- Update comment rule ([33c87d9](https://github.com/shba007/nitrotemplate/commit/33c87d9))
+
+### 🏡 Chore
+
+- Update environment variable handling and add healthchecks in Docker Compose files ([35861be](https://github.com/shba007/nitrotemplate/commit/35861be))
+- Update compose rules and remove unnecessary comments ([cdad761](https://github.com/shba007/nitrotemplate/commit/cdad761))
+- Add postman git-native collection and rule ([15a088c](https://github.com/shba007/nitrotemplate/commit/15a088c))
+
+### ❤️ Contributors
+
+- Shirsendu Bairagi ([@shba007](https://github.com/shba007))
+
 ## v0.1.2
 
 [compare changes](https://github.com/shba007/nitrotemplate/compare/v0.1.1...v0.1.2)
